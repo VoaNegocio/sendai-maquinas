@@ -1,13 +1,14 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-const MachineCard = ({ title, colspan = "col-span-1" }) => (
+const MachineCard = ({ title, image, colspan = "col-span-1" }) => (
     <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-lg border border-slate-100 ${colspan} min-h-[300px] flex items-end p-6 hover:shadow-xl transition-all cursor-pointer`}>
-        <div className="absolute inset-0 bg-slate-200 group-hover:bg-slate-300 transition-colors">
-            {/* Placeholder Image */}
-            <div className="w-full h-full flex items-center justify-center text-slate-400">
-                <span className="text-4xl">⚙️</span>
-            </div>
+        <div className="absolute inset-0">
+            <img
+                src={image}
+                alt={title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         <div className="relative z-10 w-full">
@@ -32,13 +33,13 @@ const MachineLines = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
                     {/* Main Hero Card */}
-                    <MachineCard title="SÉRIE COSTURA RETA" colspan="md:col-span-2 md:row-span-2 !min-h-[624px]" />
+                    <MachineCard title="SÉRIE COSTURA RETA" image="/imgs/fotos-maquinas/maquina1.webp" colspan="md:col-span-2 md:row-span-2 !min-h-[624px]" />
 
-                    <MachineCard title="SÉRIE OVERLOCK" />
-                    <MachineCard title="SÉRIE INTERLOCK" />
+                    <MachineCard title="SÉRIE OVERLOCK" image="/imgs/fotos-maquinas/maquina2.webp" />
+                    <MachineCard title="SÉRIE INTERLOCK" image="/imgs/fotos-maquinas/maquina3.webp" />
 
-                    <MachineCard title="SÉRIE GALONEIRA" />
-                    <MachineCard title="SÉRIE AUTOMAÇÃO" colspan="md:col-span-2" />
+                    <MachineCard title="SÉRIE GALONEIRA" image="/imgs/fotos-maquinas/maquina4.webp" />
+                    <MachineCard title="SÉRIE AUTOMAÇÃO" image="/imgs/fotos-maquinas/maquina5.webp" colspan="md:col-span-2" />
                 </div>
 
                 <div className="mt-12 text-center">
