@@ -17,7 +17,7 @@ const FinalCTA = () => {
                     Assine sua máquina industrial com manutenção total inclusa e foque no que importa: o crescimento do seu negócio.
                 </p>
 
-                <a href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center cta-emerald text-xl px-10 py-5 group">
+                <a href="https://api.whatsapp.com/send/?phone=551133333021&text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+aluguel+de+m%C3%A1quinas+industriais&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center cta-emerald text-xl px-10 py-5 group">
                     <MessageCircle className="w-6 h-6 mr-3" />
                     Quero falar com um especialista agora
                     <ArrowRight className="w-6 h-6 ml-3 group-hover:translate-x-1 transition-transform" />

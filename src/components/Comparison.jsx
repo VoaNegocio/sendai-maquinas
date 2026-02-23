@@ -97,7 +97,7 @@ const Comparison = () => {
                         Precisa manter sua <span className="font-bold border-b-2 border-white">produção rodando.</span>
                     </p>
 
-                    <a href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center cta-emerald text-lg">
+                    <a href="https://api.whatsapp.com/send/?phone=551133333021&text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+aluguel+de+m%C3%A1quinas+industriais&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center cta-emerald text-lg">
                         Quero entender como funciona
                         <ArrowRight className="ml-2 w-5 h-5" />
                     </a>
