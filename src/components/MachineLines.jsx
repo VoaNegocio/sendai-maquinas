@@ -1,53 +1,102 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Search } from 'lucide-react';
 
-const MachineCard = ({ title, image, colspan = "col-span-1" }) => (
-    <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-lg border border-slate-100 ${colspan} min-h-[300px] flex items-end p-6 hover:shadow-xl transition-all cursor-pointer`}>
+const MachineCard = ({ title, image, colspan = "md:col-span-1", onClick }) => (
+    <div
+        onClick={() => onClick({ title, image })}
+        className={`group relative overflow-hidden rounded-2xl bg-white shadow-lg border border-slate-100 flex-none snap-center w-[85vw] md:w-auto ${colspan} h-[400px] md:h-auto md:min-h-[300px] flex items-end p-6 hover:shadow-xl transition-all cursor-pointer`}
+    >
         <div className="absolute inset-0">
             <img
                 src={image}
                 alt={title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div className="relative z-10 w-full">
-            <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
-            <div className="flex items-center text-white/80 text-sm font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                Ver especificações <ArrowUpRight className="w-4 h-4 ml-1" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+        <div className="relative z-10 w-full flex justify-between items-end">
+            <h3 className="text-2xl font-bold text-white mb-0">{title}</h3>
+            <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <Search className="text-white w-5 h-5" />
             </div>
         </div>
     </div>
 );
 
 const MachineLines = () => {
+    const [selectedMachine, setSelectedMachine] = useState(null);
+
     return (
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold text-deep-slate mb-4">Linha completa para diferentes etapas da produção</h2>
-                    <p className="text-slate-600 max-w-2xl mx-auto">
+                <div className="text-center mb-10 md:mb-16">
+                    <h2 className="text-3xl md:text-4xl font-bold text-deep-slate mb-4">Linha completa para diferentes etapas da produção</h2>
+                    <p className="text-slate-600 max-w-2xl mx-auto text-lg">
                         Equipamentos industriais modernos, prontos para alta performance.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                {/* Mobile: Horizontal Scroll | Desktop: Grid */}
+                <div className="flex md:grid overflow-x-auto md:overflow-visible pb-8 md:pb-0 snap-x snap-mandatory md:grid-cols-3 gap-4 md:gap-6 md:auto-rows-[300px] -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
                     {/* Main Hero Card */}
-                    <MachineCard title="SÉRIE COSTURA RETA" image="/imgs/fotos-maquinas/maquina1.webp" colspan="md:col-span-2 md:row-span-2 !min-h-[624px]" />
-
-                    <MachineCard title="SÉRIE OVERLOCK" image="/imgs/fotos-maquinas/maquina2.webp" />
-                    <MachineCard title="SÉRIE INTERLOCK" image="/imgs/fotos-maquinas/maquina3.webp" />
-
-                    <MachineCard title="SÉRIE GALONEIRA" image="/imgs/fotos-maquinas/maquina4.webp" />
-                    <MachineCard title="SÉRIE AUTOMAÇÃO" image="/imgs/fotos-maquinas/maquina5.webp" colspan="md:col-span-2" />
+                    <MachineCard
+                        title="SÉRIE COSTURA RETA"
+                        image="/imgs/fotos-maquinas/maquina1.webp"
+                        colspan="md:col-span-2 md:row-span-2 md:!min-h-[624px]"
+                        onClick={setSelectedMachine}
+                    />
+                    <MachineCard
+                        title="SÉRIE OVERLOCK"
+                        image="/imgs/fotos-maquinas/maquina2.webp"
+                        onClick={setSelectedMachine}
+                    />
+                    <MachineCard
+                        title="SÉRIE INTERLOCK"
+                        image="/imgs/fotos-maquinas/maquina3.webp"
+                        onClick={setSelectedMachine}
+                    />
+                    <MachineCard
+                        title="SÉRIE GALONEIRA"
+                        image="/imgs/fotos-maquinas/maquina4.webp"
+                        onClick={setSelectedMachine}
+                    />
+                    <MachineCard
+                        title="SÉRIE AUTOMAÇÃO"
+                        image="/imgs/fotos-maquinas/maquina5.webp"
+                        colspan="md:col-span-2"
+                        onClick={setSelectedMachine}
+                    />
                 </div>
 
-                <div className="mt-12 text-center">
-                    <button className="cta-emerald text-lg">
+                <div className="mt-8 md:mt-12 text-center">
+                    <a href="#form" className="inline-block cta-emerald text-lg px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
                         Solicitar modelo ideal para minha produção
-                    </button>
+                    </a>
                 </div>
             </div>
+
+            {/* Modal de Imagem */}
+            {selectedMachine && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm transition-opacity" onClick={() => setSelectedMachine(null)}>
+                    <div className="relative max-w-5xl w-full flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+                        <button
+                            onClick={() => setSelectedMachine(null)}
+                            className="absolute -top-12 right-0 md:-right-12 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white hover:text-black transition-colors"
+                        >
+                            <X className="w-6 h-6" />
+                        </button>
+
+                        <div className="overflow-hidden rounded-2xl bg-black w-full relative">
+                            <img
+                                src={selectedMachine.image}
+                                alt={selectedMachine.title}
+                                className="w-full max-h-[80vh] object-contain"
+                            />
+                        </div>
+                        <h3 className="text-white text-2xl font-bold mt-6 text-center">{selectedMachine.title}</h3>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };
