@@ -30,9 +30,9 @@ const Plans = () => {
                     </div>
                 </div>
 
-                <button className="cta-emerald text-xl px-10 py-5">
+                <a href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento" target="_blank" rel="noopener noreferrer" className="inline-block cta-emerald text-xl px-10 py-5">
                     Solicitar simulação
-                </button>
+                </a>
 
                 <p className="mt-4 text-sm text-white/60">
                     *Valor sujeito a análise de crédito e disponibilidade de estoque.

@@ -10,7 +10,7 @@ const Header = () => (
             {/* CTA Button */}
             <div className="hidden md:flex">
                 <a
-                    href="https://wa.me/551133333021?text=Olá! Quero saber mais sobre o aluguel de máquinas industriais."
+                    href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cta-emerald"

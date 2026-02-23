@@ -17,11 +17,11 @@ const FinalCTA = () => {
                     Assine sua máquina industrial com manutenção total inclusa e foque no que importa: o crescimento do seu negócio.
                 </p>
 
-                <button className="cta-emerald text-xl px-10 py-5 group">
+                <a href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center cta-emerald text-xl px-10 py-5 group">
                     <MessageCircle className="w-6 h-6 mr-3" />
                     Quero falar com um especialista agora
                     <ArrowRight className="w-6 h-6 ml-3 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </a>
 
                 <p className="mt-6 text-white/70 text-sm">
                     Atendimento humanizado via WhatsApp. Sem robôs.

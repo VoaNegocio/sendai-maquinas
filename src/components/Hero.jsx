@@ -24,10 +24,10 @@ const Hero = () => {
                             </div>
                         </div>
 
-                        <button className="cta-emerald text-lg group">
+                        <a href="https://wa.me/5516991600050?text=Ol%C3%A1%2C+vim+do+site+e+gostaria+de+um+or%C3%A7amento" target="_blank" rel="noopener noreferrer" className="inline-flex items-center cta-emerald text-lg group">
                             Quero falar com um especialista
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                        </button>
+                        </a>
                     </div>
 
                     {/* Right Column: Image */}
